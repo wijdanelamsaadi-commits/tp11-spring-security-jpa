@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Utilisateur</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 10px;
+            width: 420px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        h2 { color: #1e8449; margin-bottom: 10px; }
+        p { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+        hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+        .links { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .links a {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-home { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+        .btn-logout { background: #fdecea; color: #c0392b; border: 1px solid #f5c6cb; }
+        .btn-home:hover { background: #d5f5e3; }
+        .btn-logout:hover { background: #f8d7da; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <span class="badge">RÔLE : USER / ADMIN</span>
+    <h2>🧑 Espace Utilisateur</h2>
+    <p>Bienvenue, <strong sec:authentication="name">utilisateur</strong>.</p>
+    <p>Cet espace est accessible aux rôles <strong>ROLE_USER</strong> et <strong>ROLE_ADMIN</strong>.</p>
+    <hr/>
+    <p>Vous êtes authentifié depuis la base de données MySQL via JPA.</p>
+    <div class="links">
+        <a th:href="@{/home}" class="btn-home">← Retour accueil</a>
+        <a th:href="@{/logout}" class="btn-logout">🚪 Déconnexion</a>
+    </div>
+</div>
+</body>
+</html>
