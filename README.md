@@ -42,7 +42,12 @@ L'application demarre sur:
 http://localhost:8080
 ```
 
-Au premier demarrage, l'application initialise les roles et comptes de test.
+Sur une base vide, définissez `DEMO_ADMIN_PASSWORD` et `DEMO_USER_PASSWORD`
+avant le démarrage pour créer les comptes locaux `admin` et `user`. Choisissez
+deux mots de passe distincts d'au moins 12 caractères et d'au plus 72 octets.
+Les comptes existants conservent leurs identifiants. Changez les anciens mots
+de passe de démonstration depuis l'environnement qui les utilise.
+
 
 ## Authentification
 
